@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3134
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.petroleumrefiningoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3134")
+  (:iri-base "https://itonami.cloud/ns/petroleum-refining-operations#")
+
+  (class :petroleum-refining-operations/ProcessParameterLog
+    (:extends [:kotoba/Resource])
+    (:implements [:petroleum-refining-operations/DomainGovernedArtifact])
+    (:primary-key :petroleum-refining-operations/entityId)
+    (:required [:petroleum-refining-operations/entityId :petroleum-refining-operations/unitId :petroleum-refining-operations/parameterName :petroleum-refining-operations/measuredValue :petroleum-refining-operations/unitOfMeasure :petroleum-refining-operations/timestamp :petroleum-refining-operations/isWithinSpec])
+    (:invariant "No process-control parameter change or maintenance execution may proceed without a corresponding SafetyGateApproval with isApproved=true and")
+    (:meaning "governor"))
+
+  (class :petroleum-refining-operations/MaintenanceSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:petroleum-refining-operations/DomainGovernedArtifact])
+    (:primary-key :petroleum-refining-operations/entityId)
+    (:required [:petroleum-refining-operations/entityId :petroleum-refining-operations/unitId :petroleum-refining-operations/scheduledStart :petroleum-refining-operations/scheduledEnd :petroleum-refining-operations/status :petroleum-refining-operations/safetyGateCleared :petroleum-refining-operations/estimatedDowntimeHours])
+    (:invariant "Any EmissionsComplianceRecord where concentration exceeds permitLimit must be flagged isCompliant=false and trigger an immediate notificatio")
+    (:meaning "advisor"))
+
+  (class :petroleum-refining-operations/EmissionsComplianceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:petroleum-refining-operations/DomainGovernedArtifact])
+    (:primary-key :petroleum-refining-operations/entityId)
+    (:required [:petroleum-refining-operations/entityId :petroleum-refining-operations/unitId :petroleum-refining-operations/pollutantType :petroleum-refining-operations/concentration :petroleum-refining-operations/permitLimit :petroleum-refining-operations/isCompliant :petroleum-refining-operations/reportingPeriod])
+    (:invariant "A MaintenanceSchedule cannot transition to status=approved unless all linked SafetyGateApprovals have isApproved=true and approvalTimestamp")
+    (:meaning "actor"))
+
+  (class :petroleum-refining-operations/RefinedProductShipment
+    (:extends [:kotoba/Resource])
+    (:implements [:petroleum-refining-operations/DomainGovernedArtifact])
+    (:primary-key :petroleum-refining-operations/entityId)
+    (:required [:petroleum-refining-operations/entityId :petroleum-refining-operations/productType :petroleum-refining-operations/volumeLiters :petroleum-refining-operations/destinationFacilityId :petroleum-refining-operations/qualityCertification :petroleum-refining-operations/dispatchDate :petroleum-refining-operations/isDelivered])
+    (:invariant "A RefinedProductShipment cannot be dispatched unless qualityCertification is non-empty and the originating RefineryUnit has isOperational=tr")
+    (:meaning "governor"))
+
+  (class :petroleum-refining-operations/RefineryUnit
+    (:extends [:kotoba/Resource])
+    (:implements [:petroleum-refining-operations/DomainGovernedArtifact])
+    (:primary-key :petroleum-refining-operations/entityId)
+    (:required [:petroleum-refining-operations/entityId :petroleum-refining-operations/unitName :petroleum-refining-operations/unitType :petroleum-refining-operations/designCapacityBpd :petroleum-refining-operations/commissionDate :petroleum-refining-operations/isOperational :petroleum-refining-operations/lastInspectionDate])
+    (:invariant "Any ProcessParameterLog where measuredValue falls outside the unit's operating specification range must have isWithinSpec=false and generate")
+    (:meaning "advisor"))
+
+  (class :petroleum-refining-operations/SafetyGateApproval
+    (:extends [:kotoba/Resource])
+    (:implements [:petroleum-refining-operations/DomainGovernedArtifact])
+    (:primary-key :petroleum-refining-operations/entityId)
+    (:required [:petroleum-refining-operations/entityId :petroleum-refining-operations/actionReference :petroleum-refining-operations/approverId :petroleum-refining-operations/approvalTimestamp :petroleum-refining-operations/isApproved :petroleum-refining-operations/conditions :petroleum-refining-operations/expiryTimestamp])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An approval record for a critical process-control or maintenance action, enforcing that no LLM-delegated operation proceeds without human safety authorization."))
+
+  (relation :petroleum-refining-operations/unitHasProcessParameter
+    (:from :petroleum-refining-operations/RefineryUnit)
+    (:to :petroleum-refining-operations/ProcessParameterLog)
+    (:foreign-key :petroleum-refining-operations/entityId))
+
+  (relation :petroleum-refining-operations/unitHasMaintenanceSchedule
+    (:from :petroleum-refining-operations/RefineryUnit)
+    (:to :petroleum-refining-operations/MaintenanceSchedule)
+    (:foreign-key :petroleum-refining-operations/entityId))
+
+  (relation :petroleum-refining-operations/unitHasEmissionsRecord
+    (:from :petroleum-refining-operations/RefineryUnit)
+    (:to :petroleum-refining-operations/EmissionsComplianceRecord)
+    (:foreign-key :petroleum-refining-operations/entityId))
+
+  (relation :petroleum-refining-operations/maintenanceRequiresSafetyGate
+    (:from :petroleum-refining-operations/MaintenanceSchedule)
+    (:to :petroleum-refining-operations/SafetyGateApproval)
+    (:foreign-key :petroleum-refining-operations/entityId))
+
+  (relation :petroleum-refining-operations/refineryUnitProducesShipment
+    (:from :petroleum-refining-operations/RefineryUnit)
+    (:to :petroleum-refining-operations/RefinedProductShipment)
+    (:foreign-key :petroleum-refining-operations/entityId))
+
+  (action :petroleum-refining-operations/log-process-parameter
+    (:target :petroleum-refining-operations/ProcessParameterLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new process parameter measurement for a refinery unit, validating against operating specifications."))
+
+  (action :petroleum-refining-operations/propose-maintenance-schedule
+    (:target :petroleum-refining-operations/MaintenanceSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new maintenance schedule proposal for a refinery unit, triggering safety gate review workflow."))
+
+  (action :petroleum-refining-operations/approve-safety-gate
+    (:target :petroleum-refining-operations/SafetyGateApproval)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Grant human approval for a critical process-control or maintenance action, enforcing the no-LLM-delegation rule."))
+
+  (action :petroleum-refining-operations/file-emissions-compliance
+    (:target :petroleum-refining-operations/EmissionsComplianceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record an emissions measurement and automatically evaluate compliance against permit thresholds."))
+
+  (action :petroleum-refining-operations/dispatch-refined-shipment
+    (:target :petroleum-refining-operations/RefinedProductShipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create and dispatch a new refined product shipment with quality certification verification."))
+
+)
