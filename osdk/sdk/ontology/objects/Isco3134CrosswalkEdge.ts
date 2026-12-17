@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RefineryUnit } from './RefineryUnit.js';
+import type { Isco3134ConceptNode } from './Isco3134ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EmissionsComplianceRecord {
+export namespace Isco3134CrosswalkEdge {
   export type PropertyKeys =
-    | 'concentration'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompliant'
-    | 'permitLimit'
-    | 'pollutantType'
-    | 'reportingPeriod'
-    | 'unitId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly refineryUnit: $SingleLinkAccessor<RefineryUnit>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3134ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Concentration'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly concentration: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,15 +58,15 @@ export namespace EmissionsComplianceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace EmissionsComplianceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompliant'
+     *   display name: 'MappingRelation'
      */
-    readonly isCompliant: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PermitLimit'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly permitLimit: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PollutantType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly pollutantType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportingPeriod'
+     *   display name: 'TargetConceptCode'
      */
-    readonly reportingPeriod: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly unitId: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace EmissionsComplianceRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EmissionsComplianceRecord, EmissionsComplianceRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3134CrosswalkEdge, Isco3134CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EmissionsComplianceRecord.Props = keyof EmissionsComplianceRecord.Props,
-  > = $Osdk.Instance<EmissionsComplianceRecord, OPTIONS, K>;
+    K extends keyof Isco3134CrosswalkEdge.Props = keyof Isco3134CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3134CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EmissionsComplianceRecord.Props = keyof EmissionsComplianceRecord.Props,
+    K extends keyof Isco3134CrosswalkEdge.Props = keyof Isco3134CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EmissionsComplianceRecord extends $ObjectTypeDefinition {
+export interface Isco3134CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EmissionsComplianceRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3134CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EmissionsComplianceRecord.ObjectSet;
-    props: EmissionsComplianceRecord.Props;
-    linksType: EmissionsComplianceRecord.Links;
-    strictProps: EmissionsComplianceRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'EmissionsComplianceRecord';
-    description: 'An emissions monitoring record for a refinery unit, tracking regulated pollutants against permit thresholds and regulatory limits.';
-    displayName: 'Emissions Compliance Record';
+    objectSet: Isco3134CrosswalkEdge.ObjectSet;
+    props: Isco3134CrosswalkEdge.Props;
+    linksType: Isco3134CrosswalkEdge.Links;
+    strictProps: Isco3134CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3134CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3134 concepts to external registries.';
+    displayName: 'ISCO-3134 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,30 @@ export interface EmissionsComplianceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      refineryUnit: $ObjectMetadata.Link<RefineryUnit, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco3134ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Concentration'
+       *   display name: 'CanonicalTargetId'
        */
-      concentration: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,15 +193,15 @@ export interface EmissionsComplianceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +217,33 @@ export interface EmissionsComplianceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompliant'
+       *   display name: 'MappingRelation'
        */
-      isCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PermitLimit'
+       *   display name: 'OntologyVerificationState'
        */
-      permitLimit: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PollutantType'
+       *   display name: 'RepositoryAnchorId'
        */
-      pollutantType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportingPeriod'
+       *   display name: 'TargetConceptCode'
        */
-      reportingPeriod: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitId'
+       *   display name: 'TargetSchemeCode'
        */
-      unitId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface EmissionsComplianceRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EmissionsComplianceRecord';
+    rid: 'ri.Isco3134CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EmissionsComplianceRecord = {
+export const Isco3134CrosswalkEdge = {
   type: 'object',
-  apiName: 'EmissionsComplianceRecord',
+  apiName: 'Isco3134CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EmissionsComplianceRecord',
+    rid: 'ri.Isco3134CrosswalkEdge',
   },
-} satisfies EmissionsComplianceRecord & { internalDoNotUseMetadata: { rid: string } } as EmissionsComplianceRecord;
+} satisfies Isco3134CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3134CrosswalkEdge;

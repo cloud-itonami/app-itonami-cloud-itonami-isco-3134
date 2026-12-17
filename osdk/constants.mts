@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-3134" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-313-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.petroleumrefiningoperations" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco3134" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco3134" as const;
-export const ONTOLOGY_DISPLAY_NAME = "ISCO-3134 Refining Plant Operations Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for petroleum and natural gas refining plant operations coordination covering process parameter logging, maintenance scheduling, emissions compliance, and refined product shipment management." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/petroleum-refining-operations-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-3134 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-3134: cloud-itonami-isco-3134" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco3134ToRepositoryAnchor",
+    "fromObject": "Isco3134SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco3134ToCanonicalParent",
+    "fromObject": "Isco3134SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-3134-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ProcessParameterLog": "entityId",
-  "MaintenanceSchedule": "entityId",
-  "EmissionsComplianceRecord": "entityId",
-  "RefinedProductShipment": "entityId",
-  "RefineryUnit": "entityId",
-  "SafetyGateApproval": "entityId"
+  "Isco3134SchemeEntry": "schemeEntryId",
+  "Isco3134ConceptNode": "conceptNodeId",
+  "Isco3134CrosswalkEdge": "crosswalkEdgeId",
+  "Isco3134Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "log-process-parameter": {
-    "objectType": "ProcessParameterLog",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco3134SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "propose-maintenance-schedule": {
-    "objectType": "MaintenanceSchedule",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isco3134ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "approve-safety-gate": {
-    "objectType": "SafetyGateApproval",
-    "primaryKey": "entityId"
-  },
-  "file-emissions-compliance": {
-    "objectType": "EmissionsComplianceRecord",
-    "primaryKey": "entityId"
-  },
-  "dispatch-refined-shipment": {
-    "objectType": "RefinedProductShipment",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco3134CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
