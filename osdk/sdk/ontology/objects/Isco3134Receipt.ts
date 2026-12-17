@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RefineryUnit } from './RefineryUnit.js';
+import type { Isco3134SchemeEntry } from './Isco3134SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProcessParameterLog {
+export namespace Isco3134Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isWithinSpec'
-    | 'measuredValue'
-    | 'parameterName'
-    | 'timestamp'
-    | 'unitId'
-    | 'unitOfMeasure'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly refineryUnit: $SingleLinkAccessor<RefineryUnit>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3134SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,12 +58,6 @@ export namespace ProcessParameterLog {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -69,39 +70,39 @@ export namespace ProcessParameterLog {
     /**
      *   property status: active
      *
-     *   display name: 'IsWithinSpec'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isWithinSpec: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredValue'
+     *   display name: 'ReceiptId'
      */
-    readonly measuredValue: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ParameterName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly parameterName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Timestamp'
+     *   display name: 'RootCid'
      */
-    readonly timestamp: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly unitId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitOfMeasure'
+     *   display name: 'StorageBackend'
      */
-    readonly unitOfMeasure: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace ProcessParameterLog {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProcessParameterLog, ProcessParameterLog.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3134Receipt, Isco3134Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcessParameterLog.Props = keyof ProcessParameterLog.Props,
-  > = $Osdk.Instance<ProcessParameterLog, OPTIONS, K>;
+    K extends keyof Isco3134Receipt.Props = keyof Isco3134Receipt.Props,
+  > = $Osdk.Instance<Isco3134Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcessParameterLog.Props = keyof ProcessParameterLog.Props,
+    K extends keyof Isco3134Receipt.Props = keyof Isco3134Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProcessParameterLog extends $ObjectTypeDefinition {
+export interface Isco3134Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProcessParameterLog';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3134Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProcessParameterLog.ObjectSet;
-    props: ProcessParameterLog.Props;
-    linksType: ProcessParameterLog.Links;
-    strictProps: ProcessParameterLog.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ProcessParameterLog';
-    description: 'A logged measurement or control parameter from a refinery process unit, including temperature, pressure, flow rate, and composition readings.';
-    displayName: 'Process Parameter Log';
+    objectSet: Isco3134Receipt.ObjectSet;
+    props: Isco3134Receipt.Props;
+    linksType: Isco3134Receipt.Links;
+    strictProps: Isco3134Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3134Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3134.';
+    displayName: 'ISCO-3134 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface ProcessParameterLog extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      refineryUnit: $ObjectMetadata.Link<RefineryUnit, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco3134SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,12 +193,6 @@ export interface ProcessParameterLog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -198,39 +205,39 @@ export interface ProcessParameterLog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsWithinSpec'
+       *   display name: 'OntologyVerificationState'
        */
-      isWithinSpec: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredValue'
+       *   display name: 'ReceiptId'
        */
-      measuredValue: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParameterName'
+       *   display name: 'RepositoryAnchorId'
        */
-      parameterName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Timestamp'
+       *   display name: 'RootCid'
        */
-      timestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitId'
+       *   display name: 'SchemeEntryId'
        */
-      unitId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitOfMeasure'
+       *   display name: 'StorageBackend'
        */
-      unitOfMeasure: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface ProcessParameterLog extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ProcessParameterLog';
+    rid: 'ri.Isco3134Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProcessParameterLog = {
+export const Isco3134Receipt = {
   type: 'object',
-  apiName: 'ProcessParameterLog',
+  apiName: 'Isco3134Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProcessParameterLog',
+    rid: 'ri.Isco3134Receipt',
   },
-} satisfies ProcessParameterLog & { internalDoNotUseMetadata: { rid: string } } as ProcessParameterLog;
+} satisfies Isco3134Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3134Receipt;
